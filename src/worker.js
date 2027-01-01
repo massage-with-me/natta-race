@@ -14,7 +14,7 @@ export default {
     if (url.pathname !== '/ws' || request.headers.get('Upgrade') !== 'websocket')
       return new Response('Not found', { status: 404 });
     // من على الشبكة نفسها لهم العنوان العام نفسه، فيدخلون غرفة واحدة
-    const room = network(request.headers.get('CF-Connecting-IP') || 'local');
+    const room = 'family';
     return env.ROOMS.get(env.ROOMS.idFromName(room)).fetch(request);
   }
 };
